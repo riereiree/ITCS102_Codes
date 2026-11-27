@@ -5,22 +5,22 @@ import pygame
 # ============================================================
 # PART 1: GAME SETTINGS
 # ============================================================
-GAME_TITLE = "Snake"
+GAME_TITLE = "SNAKE MUKBANG"
 CELL_SIZE = 25
 GRID_WIDTH = 24
 GRID_HEIGHT = 18
 SPEED = 8
 START_LENGTH = 3
-POINTS_PER_FOOD = 1
+POINTS_PER_FOOD =* 2
 GROW_PER_FOOD = 1
 WALLS_KILL = True
 
-BACKGROUND_COLOR = (20, 24, 38)
+BACKGROUND_COLOR = (245, 245, 220)
 GRID_COLOR = (32, 38, 56)
-SNAKE_COLOR = (90, 200, 120)
-HEAD_COLOR = (50, 150, 80)
+SNAKE_COLOR = (32, 42, 68)
+HEAD_COLOR = (69, 87, 133)
 FOOD_COLOR = (235, 80, 80)
-TEXT_COLOR = (240, 240, 240)
+TEXT_COLOR = (0, 0, 0)
 
 # ============================================================
 # PART 2: SETUP
