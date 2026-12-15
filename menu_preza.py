@@ -1,23 +1,19 @@
-def ask_name():
-    name = input("What is your name? ").strip()
-    if name == "":
-        name = "Learner"
-    return name.title()
+print("Hello! Let's Learn the Basics of Python Programming!")
+name = input("What is your name? ")
+if not name.strip():
+    name = "Learner"
+print(f"\nWelcome, {name.title()}! Let's learn Python together.")
 
-def print_header(title):
-    print("\n" + "=" * 45)
-    print(title.center(45))
-    print("=" * 45)
+start = input("Do you want to start learning Python? (yes/no): ").strip().lower()
+if start == "yes":
+    print("\nGreat! Let's get started.")
+else:
+    print("\nNo worries! You can start learning anytime. Goodbye!")
 
-def get_choice(max_option):
-    while True:
-        raw = input("\nEnter your choice: ").strip()
-        if raw.isdigit() and 0 <= int(raw) <= max_option:
-            return int(raw)
-        print(f"Invalid input. Please enter a number from 0 to {max_option}.")
 
 def demo(title, explanation, code):
-    print_header(title)
+    print("\n" + "=" * 45)
+    print(title.center(45))
     print(explanation)
     print("\n--- Code ---")
     print(code.strip())
@@ -30,20 +26,26 @@ def demo(title, explanation, code):
 
 def run_submenu(title, items):
     while True:
-        print_header(title)
+        print("\n" + "=" * 45)
+        print(title.center(45))
         for number, (name, _) in enumerate(items, start=1):
             print(f"{number}. {name}")
         print("0. Back to Main Menu")
 
-        choice = get_choice(len(items))
-        if choice == 0:
+        choice = input("\nEnter your choice: ").strip()
+        if choice == "0":
             return
-        items[choice - 1][1]()
+        try:
+            items[int(choice) - 1][1]()
+        except (ValueError, IndexError):
+            print("Invalid choice. Please try again.")
 
-# MAIN MENU
+#MAIN MENU
 
 def print_menu(name):
-    print_header(f"HI {name.upper()}! LET'S LEARN PYTHON")
+    print("\n" + "=" * 45)
+    print(f"HI {name.upper()}! LET'S LEARN PYTHON".center(45))
+    print("=" * 45)
     print("1. Print Statements")
     print("2. Variables")
     print("3. Operators")
@@ -55,30 +57,34 @@ def print_menu(name):
     print("0. Exit")
 
 def main():
-    name = ask_name()
     print(f"\nWelcome, {name}! Let's learn Python together.")
 
     while True:
         print_menu(name)
-        choice = get_choice(8)
+        choice = input("\nEnter your choice: ").strip()
 
-        if choice == 0:
+        if choice == "0":
             print(f"Thanks for learning, {name}! Goodbye.")
             break
-        elif choice == 1:
+        elif choice == "1":
             print_topic()
-        elif choice == 2:
+        elif choice == "2":
             print_variables()
-        elif choice == 3:
+        elif choice == "3":
             print_operators()
-        elif choice == 4:
+        elif choice == "4":
             print_conditionals()
-        elif choice == 5:
+        elif choice == "5":
             print_loops()
-        elif choice == 6:
+        elif choice == "6":
             print_lists()
-        elif choice == 7:
+        elif choice == "7":
             print_functions()
+        elif choice == "8":
+            run_own_code()
+        elif choice == "0":
+            print(f"Thanks for learning, {name}! Goodbye.")
+            break
         else:
             print("This topic is coming soon...")
 
@@ -139,4 +145,108 @@ def print_variables():
     run_submenu("VARIABLES", [
         ("Basic Variables", variable_basic),
         ("Variable Types", variable_types),
+    ])
+
+#TOPIC 3: OPERATORS
+
+def operator_arithmetic():
+    demo(
+        "Arithmetic Operators",
+        "Arithmetic operators are used to perform mathematical calculations such as addition '+', " \
+        "subtraction '-', multiplication '*', and division '/', exponentiation '**', floor division '//', and modulus '%'.",
+        'a = 15\n'
+        'b = 5\n'
+        'print(a + b)\n'
+        'print(a - b)\n'
+        'print(a * b)\n'
+        'print(a / b)\n'
+        'print(a ** b)\n'
+        'print(a // b)\n'
+        'print(a % b)',
+    )
+
+
+def operator_assignment():
+    demo(
+        "Assignment Operators",
+        "Assignment operators are used to assign values to variables and update their values, " \
+        "such as '=', '+=', '-=', '*=', and '/='.",
+        'x = 10\n'
+        'print(x)\n'
+        'x += 5\n'
+        'print(x)\n'
+        'x -= 3\n'
+        'print(x)\n'
+        'x *= 2\n'
+        'print(x)\n'
+        'x /= 4\n'
+        'print(x)',
+    )
+
+
+def operator_comparison():
+    demo(
+        "Comparison Operators",
+        "Comparison operators compare two values and return either True or False.",
+        'a = 10\n'
+        'b = 5\n'
+        'print(a == b)\n'
+        'print(a != b)\n'
+        'print(a > b)\n'
+        'print(a < b)\n'
+        'print(a >= b)\n'
+        'print(a <= b)',
+    )
+
+
+def operator_logical():
+    demo(
+        "Logical Operators",
+        "Logical operators combine conditional statements using and, or, and not.",
+        'a = True\n'
+        'b = False\n'
+        'print(a and b)\n'
+        'print(a or b)\n'
+        'print(not a)',
+    )
+
+
+def print_operators():
+    run_submenu("OPERATORS", [
+        ("Arithmetic Operators", operator_arithmetic),
+        ("Assignment Operators", operator_assignment),
+        ("Comparison Operators", operator_comparison),
+        ("Logical Operators", operator_logical),
+    ])
+
+#TOPIC 4: CONDITIONALS
+
+def conditional_basic():
+    demo(
+        "Basic Conditionals",
+        "Conditionals allow you to execute code based on certain conditions using if, elif, and else statements.",
+        'age = 18\n'
+        'if age >= 18:\n'
+        '    print("You are an adult.")\n'
+        'else:\n'
+        '    print("You are not an adult.")',
+    )
+
+def conditional_nested():
+    demo(
+        "Nested Conditionals",
+        "You can nest conditionals inside each other to check multiple conditions.",
+        'age = 20\n'
+        'if age >= 18:\n'
+        '    print("You are an adult.")\n'
+        '    if age >= 65:\n'
+        '        print("You are a senior citizen.")\n'
+        'else:\n'
+        '    print("You are not an adult.")',
+    )
+
+def print_conditionals():
+    run_submenu("CONDITIONALS", [
+        ("Basic Conditionals", conditional_basic),
+        ("Nested Conditionals", conditional_nested),
     ])
