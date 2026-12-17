@@ -1,8 +1,9 @@
+#PYTHON PROGRAMMING BASICS GUIDE
 print("Hello! Let's Learn the Basics of Python Programming!")
 
 name = input("What is your name? ")
 if not name.strip():
-    name = "Learner"
+    name = "Python Programming Learner"
 
 print(f"\nWelcome, {name.title()}! Let's learn Python together.")
 
@@ -10,28 +11,29 @@ start = input("Do you want to start learning Python? (yes/no): ").strip().lower(
 
 # MAIN MENU
 def print_menu(name):
-    print("\n" + "=" * 45)
+    print("\n" + "*" * 45)
     print(f"HI {name.upper()}! LET'S LEARN PYTHON".center(45))
-    print("=" * 45)
-    print("1. Print Statements")
-    print("2. Variables")
-    print("3. Operators")
-    print("4. Conditionals")
-    print("5. Loops")
-    print("6. Lists")
-    print("7. Functions")
-    print("8. Run My Own Python Code")
-    print("0. Exit")
+    print("*" * 45)
+    print("\t1. Print Statements")
+    print("\t2. Variables")
+    print("\t3. Operators")
+    print("\t4. Conditionals")
+    print("\t5. Loops")
+    print("\t6. Lists")
+    print("\t7. Functions")
+    print("\t8. Run My Own Python Code")
+    print("\t0. Exit")
+
 
 
 # TOPIC 1: PRINT STATEMENTS
 def print_basic():
     while True:
         print("\n--- PRINT STATEMENTS ---")
-        print("1. Basic print()")
-        print("2. Print with Variables")
-        print("3. F-strings and String Formatting")
-        print("4. Escape Characters")
+        print("\t1. Basic print()")
+        print("\t2. Print with Variables")
+        print("\t3. F-strings and String Formatting")
+        print("\t4. Escape Characters")
 
         choice = input("\nEnter your choice (1-4) or 'back': ").strip().lower()
 
@@ -39,9 +41,9 @@ def print_basic():
             break
 
         elif choice == "1":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("BASIC PRINT()".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nThe print() function is used to display output.")
 
@@ -53,10 +55,18 @@ def print_basic():
             print("Hello, World!")
             print("Python is fun!")
 
+            print("\n--- YOUR TURN ---")
+            message1 = input("Enter your first message: ")
+            message2 = input("Enter your second message: ")
+
+            print("\nYOUR OUTPUT")
+            print(message1)
+            print(message2)
+
         elif choice == "2":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("PRINT WITH VARIABLES".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nYou can display variables using the print() function.")
 
@@ -66,14 +76,19 @@ def print_basic():
             print('print("My name is", name, "and I am", age, "years old.")')
 
             print("\nOUTPUT")
-            name = "Alice"
-            age = 30
+            print("My name is Alice and I am 30 years old.")
+
+            print("\n--- YOUR TURN ---")
+            name = input("Enter your name: ")
+            age = input("Enter your age: ")
+
+            print("\nYOUR OUTPUT")
             print("My name is", name, "and I am", age, "years old.")
 
         elif choice == "3":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("F-STRINGS AND STRING FORMATTING".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nF-strings allow you to insert variables inside strings using {}.")
 
@@ -83,22 +98,43 @@ def print_basic():
             print('print(f"My name is {name} and I am {age} years old.")')
 
             print("\nOUTPUT")
-            name = "Bob"
-            age = 25
+            print("My name is Bob and I am 25 years old.")
+
+            print("\n--- YOUR TURN ---")
+            name = input("Enter your name: ")
+            age = input("Enter your age: ")
+
+            print("\nYOUR OUTPUT")
             print(f"My name is {name} and I am {age} years old.")
 
         elif choice == "4":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("ESCAPE CHARACTERS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nEscape characters allow you to include special characters in strings.")
             print("\nCommon escape characters:")
             print("\\n - New Line")
             print("\\t - Tab")
-            print("\\\" - Double Quote")
+            print('\\" - Double Quote')
             print("\\' - Single Quote")
             print("\\\\ - Backslash")
+
+            print("\nINPUT")
+            print('print("Line 1\\nLine 2")')
+            print('print("Hello\\tWorld")')
+
+            print("\nOUTPUT")
+            print("Line 1\nLine 2")
+            print("Hello\tWorld")
+
+            print("\n--- YOUR TURN ---")
+            word1 = input("Enter your first word: ")
+            word2 = input("Enter your second word: ")
+
+            print("\nYOUR OUTPUT")
+            print(word1 + "\n" + word2)
+            print(word1 + "\t" + word2)
 
         else:
             print("Invalid choice. Please try again.")
@@ -108,9 +144,9 @@ def print_basic():
 def variable_basic():
     while True:
         print("\n--- VARIABLES ---")
-        print("1. Creating Variables")
-        print("2. Assigning Values")
-        print("3. Variable Naming Rules")
+        print("\t1. Creating Variables")
+        print("\t2. Assigning Values")
+        print("\t3. Variable Naming Rules")
 
         choice = input("\nEnter your choice (1-3) or 'back': ").strip().lower()
 
@@ -118,9 +154,9 @@ def variable_basic():
             break
 
         elif choice == "1":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("CREATING VARIABLES".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nVariables are used to store data.")
 
@@ -131,15 +167,21 @@ def variable_basic():
             print("print(age)")
 
             print("\nOUTPUT")
-            name = "Alice"
-            age = 30
+            print("Alice")
+            print("30")
+
+            print("\n--- YOUR TURN ---")
+            name = input("Enter your name: ")
+            age = input("Enter your age: ")
+
+            print("\nYOUR OUTPUT")
             print(name)
             print(age)
 
         elif choice == "2":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("ASSIGNING VALUES".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nYou can assign values using the assignment operator =.")
 
@@ -150,15 +192,21 @@ def variable_basic():
             print("print(z)")
 
             print("\nOUTPUT")
-            x = 5
-            y = 10
+            print("15")
+
+            print("\n--- YOUR TURN ---")
+            x = int(input("Enter the value of x: "))
+            y = int(input("Enter the value of y: "))
+
             z = x + y
+
+            print("\nYOUR OUTPUT")
             print(z)
 
         elif choice == "3":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("VARIABLE NAMING RULES".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nRules for naming variables:")
             print("- Variable names can contain letters, numbers, and underscores.")
@@ -166,6 +214,14 @@ def variable_basic():
             print("- They are case-sensitive.")
             print("- Spaces are not allowed.")
             print("- Python keywords cannot be used as variable names.")
+
+            print("\nINPUT")
+            print('student_name = "Alice"')
+            print("student_age = 20")
+
+            print("\nOUTPUT")
+            print("Alice")
+            print("20")
 
         else:
             print("Invalid choice. Please try again.")
@@ -175,9 +231,9 @@ def variable_basic():
 def operator_basic():
     while True:
         print("\n--- OPERATORS ---")
-        print("1. Arithmetic Operators")
-        print("2. Comparison Operators")
-        print("3. Logical Operators")
+        print("\t1. Arithmetic Operators")
+        print("\t2. Comparison Operators")
+        print("\t3. Logical Operators")
 
         choice = input("\nEnter your choice (1-3) or 'back': ").strip().lower()
 
@@ -185,9 +241,9 @@ def operator_basic():
             break
 
         elif choice == "1":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("ARITHMETIC OPERATORS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nArithmetic operators perform mathematical operations.")
 
@@ -203,20 +259,36 @@ def operator_basic():
             print("print(a // b) # Floor Division")
 
             print("\nOUTPUT")
-            a = 10
-            b = 5
-            print(a + b)
-            print(a - b)
-            print(a * b)
-            print(a / b)
-            print(a % b)
-            print(a ** b)
-            print(a // b)
+            print("15")
+            print("5")
+            print("50")
+            print("2.0")
+            print("0")
+            print("100000")
+            print("2")
+
+            print("\n--- YOUR TURN ---")
+            a = int(input("Enter the first number: "))
+            b = int(input("Enter the second number: "))
+
+            print("\nYOUR OUTPUT")
+            print("Addition:", a + b)
+            print("Subtraction:", a - b)
+            print("Multiplication:", a * b)
+
+            if b != 0:
+                print("Division:", a / b)
+                print("Modulus:", a % b)
+                print("Floor Division:", a // b)
+            else:
+                print("Cannot divide by zero.")
+
+            print("Exponentiation:", a ** b)
 
         elif choice == "2":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("COMPARISON OPERATORS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nComparison operators are used to compare two values.")
 
@@ -231,19 +303,29 @@ def operator_basic():
             print("print(x <= y)  # Less than or equal to")
 
             print("\nOUTPUT")
-            x = 10
-            y = 20
-            print(x == y)
-            print(x != y)
-            print(x > y)
-            print(x < y)
-            print(x >= y)
-            print(x <= y)
+            print("False")
+            print("True")
+            print("False")
+            print("True")
+            print("False")
+            print("True")
+
+            print("\n--- YOUR TURN ---")
+            x = int(input("Enter the first number: "))
+            y = int(input("Enter the second number: "))
+
+            print("\nYOUR OUTPUT")
+            print("Equal to:", x == y)
+            print("Not equal to:", x != y)
+            print("Greater than:", x > y)
+            print("Less than:", x < y)
+            print("Greater than or equal to:", x >= y)
+            print("Less than or equal to:", x <= y)
 
         elif choice == "3":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("LOGICAL OPERATORS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nLogical operators combine conditional statements.")
 
@@ -254,10 +336,17 @@ def operator_basic():
             print("print(not(x > 5))        # NOT")
 
             print("\nOUTPUT")
-            x = 10
-            print(x > 5 and x < 15)
-            print(x > 15 or x < 15)
-            print(not(x > 5))
+            print("True")
+            print("True")
+            print("False")
+
+            print("\n--- YOUR TURN ---")
+            x = int(input("Enter a number: "))
+
+            print("\nYOUR OUTPUT")
+            print("AND:", x > 5 and x < 15)
+            print("OR:", x > 15 or x < 15)
+            print("NOT:", not(x > 5))
 
         else:
             print("Invalid choice. Please try again.")
@@ -267,10 +356,10 @@ def operator_basic():
 def conditional_basic():
     while True:
         print("\n--- CONDITIONALS ---")
-        print("1. If Statements")
-        print("2. If-Else Statements")
-        print("3. Elif Statements")
-        print("4. Nested Conditionals")
+        print("\t1. If Statements")
+        print("\t2. If-Else Statements")
+        print("\t3. Elif Statements")
+        print("\t4. Nested Conditionals")
 
         choice = input("\nEnter your choice (1-4) or 'back': ").strip().lower()
 
@@ -278,9 +367,9 @@ def conditional_basic():
             break
 
         elif choice == "1":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("IF STATEMENTS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nIf statements execute code when a condition is true.")
 
@@ -290,14 +379,19 @@ def conditional_basic():
             print('    print("x is greater than 5")')
 
             print("\nOUTPUT")
-            x = 10
+            print("x is greater than 5")
+
+            print("\n--- YOUR TURN ---")
+            x = int(input("Enter a number: "))
+
+            print("\nYOUR OUTPUT")
             if x > 5:
                 print("x is greater than 5")
 
         elif choice == "2":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("IF-ELSE STATEMENTS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nIf-Else statements execute different blocks depending on a condition.")
 
@@ -309,41 +403,53 @@ def conditional_basic():
             print('    print("x is not greater than 5")')
 
             print("\nOUTPUT")
-            x = 3
+            print("x is not greater than 5")
+
+            print("\n--- YOUR TURN ---")
+            x = int(input("Enter a number: "))
+
+            print("\nYOUR OUTPUT")
             if x > 5:
                 print("x is greater than 5")
             else:
                 print("x is not greater than 5")
 
         elif choice == "3":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("ELIF STATEMENTS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nElif statements allow you to check multiple conditions.")
 
             print("\nINPUT")
-            print("x = 10")
-            print("if x > 15:")
-            print('    print("x is greater than 15")')
-            print("elif x > 5:")
-            print('    print("x is greater than 5 but less than or equal to 15")')
+            print("score = 85")
+            print("if score >= 90:")
+            print('    print("Excellent")')
+            print("elif score >= 75:")
+            print('    print("Passed")')
             print("else:")
-            print('    print("x is less than or equal to 5")')
+            print('    print("Needs improvement")')
 
             print("\nOUTPUT")
-            x = 10
-            if x > 15:
-                print("x is greater than 15")
-            elif x > 5:
-                print("x is greater than 5 but less than or equal to 15")
+            print("Passed")
+
+            print("\n--- YOUR TURN ---")
+            score = int(input("Enter your score: "))
+
+            print("\nYOUR OUTPUT")
+            if score < 0 or score > 100:
+                print("Please enter a score from 0 to 100.")
+            elif score >= 90:
+                print("Excellent")
+            elif score >= 75:
+                print("Passed")
             else:
-                print("x is less than or equal to 5")
+                print("Needs improvement")
 
         elif choice == "4":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("NESTED CONDITIONALS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nNested conditionals place one conditional statement inside another.")
 
@@ -358,7 +464,12 @@ def conditional_basic():
             print('    print("x is less than or equal to 5")')
 
             print("\nOUTPUT")
-            x = 10
+            print("x is between 5 and 15")
+
+            print("\n--- YOUR TURN ---")
+            x = int(input("Enter a number: "))
+
+            print("\nYOUR OUTPUT")
             if x > 5:
                 if x < 15:
                     print("x is between 5 and 15")
@@ -375,8 +486,8 @@ def conditional_basic():
 def loop_basic():
     while True:
         print("\n--- LOOPS ---")
-        print("1. For Loops")
-        print("2. While Loops")
+        print("\t1. For Loops")
+        print("\t2. While Loops")
 
         choice = input("\nEnter your choice (1-2) or 'back': ").strip().lower()
 
@@ -384,9 +495,9 @@ def loop_basic():
             break
 
         elif choice == "1":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("FOR LOOPS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nFor loops repeat code for each item in a sequence.")
 
@@ -396,14 +507,26 @@ def loop_basic():
             print("    print(fruit)")
 
             print("\nOUTPUT")
-            fruits = ["apple", "banana", "cherry"]
+            print("apple")
+            print("banana")
+            print("cherry")
+
+            print("\n--- YOUR TURN ---")
+            count = int(input("How many fruits do you want to enter? "))
+
+            fruits = []
+            for i in range(count):
+                fruit = input("Enter a fruit: ")
+                fruits.append(fruit)
+
+            print("\nYOUR OUTPUT")
             for fruit in fruits:
                 print(fruit)
 
         elif choice == "2":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("WHILE LOOPS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nWhile loops repeat code as long as a condition is true.")
 
@@ -414,8 +537,18 @@ def loop_basic():
             print("    count += 1")
 
             print("\nOUTPUT")
+            print("0")
+            print("1")
+            print("2")
+            print("3")
+            print("4")
+
+            print("\n--- YOUR TURN ---")
+            limit = int(input("Enter the number where the loop should stop: "))
+
+            print("\nYOUR OUTPUT")
             count = 0
-            while count < 5:
+            while count < limit:
                 print(count)
                 count += 1
 
@@ -427,10 +560,10 @@ def loop_basic():
 def list_basic():
     while True:
         print("\n--- LISTS ---")
-        print("1. Create and Access a List")
-        print("2. Change a List Item")
-        print("3. Add and Remove Items")
-        print("4. List Length and Loop")
+        print("\t1. Create and Access a List")
+        print("\t2. Change a List Item")
+        print("\t3. Add and Remove Items")
+        print("\t4. List Length and Loop")
 
         choice = input("\nEnter your choice (1-4) or 'back': ").strip().lower()
 
@@ -438,9 +571,9 @@ def list_basic():
             break
 
         elif choice == "1":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("CREATING AND ACCESSING LISTS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nLists store multiple ordered items. Indexes start at 0.")
 
@@ -455,9 +588,9 @@ def list_basic():
             print(fruits[-1])
 
         elif choice == "2":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("CHANGING LIST ITEMS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nYou can change an item by using its index.")
 
@@ -472,9 +605,9 @@ def list_basic():
             print(fruits)
 
         elif choice == "3":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("ADDING AND REMOVING ITEMS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nUse append() to add and remove() to delete an item.")
 
@@ -491,9 +624,9 @@ def list_basic():
             print(fruits)
 
         elif choice == "4":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("LIST LENGTH AND LOOP".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nThe len() function counts the number of items in a list.")
 
@@ -517,9 +650,9 @@ def list_basic():
 def function_basic():
     while True:
         print("\n--- FUNCTIONS ---")
-        print("1. Built-in Functions")
-        print("2. Create and Call a Function")
-        print("3. Parameters and Return Values")
+        print("\t1. Built-in Functions")
+        print("\t2. Create and Call a Function")
+        print("\t3. Parameters and Return Values")
 
         choice = input("\nEnter your choice (1-3) or 'back': ").strip().lower()
 
@@ -527,9 +660,9 @@ def function_basic():
             break
 
         elif choice == "1":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("BUILT-IN FUNCTIONS".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nPython has built-in functions that perform specific tasks.")
 
@@ -544,9 +677,9 @@ def function_basic():
             print(max(numbers))
 
         elif choice == "2":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("CREATE AND CALL A FUNCTION".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nYou can create your own function using the def keyword.")
 
@@ -562,9 +695,9 @@ def function_basic():
             greet()
 
         elif choice == "3":
-            print("\n" + "=" * 40)
+            print("\n" + "-" * 40)
             print("PARAMETERS AND RETURN VALUES".center(40))
-            print("=" * 40)
+            print("-" * 40)
 
             print("\nParameters receive values, while return sends a result back.")
 
@@ -581,9 +714,36 @@ def function_basic():
 
         else:
             print("Invalid choice. Please try again.")
-            
-def run_own_code()
-    pass
+
+
+# RUN MY OWN PYTHON CODE
+def run_own_code():
+    print("\n" + "-" * 40)
+    print("RUN MY OWN PYTHON CODE".center(40))
+    print("-" * 40)
+
+    print("\nEnter Python code line by line.")
+    print("Type 'done' when you are finished.")
+
+    lines = []
+
+    while True:
+        line = input("... ")
+
+        if line.strip().lower() == "done":
+            break
+
+        lines.append(line)
+
+    if not any(line.strip() for line in lines):
+        print("No code entered.")
+        return
+
+    try:
+        exec("\n".join(lines), {})
+    except Exception as error:
+        print(f"Code error: {error}")
+
 
 # MAIN PROGRAM
 if start == "yes":
